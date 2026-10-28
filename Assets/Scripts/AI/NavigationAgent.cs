@@ -1,69 +1,90 @@
+
 using UnityEngine;
 using UnityEngine.AI;
 
 namespace ZENGGame.AI
 {
-    public class NavigationAgent :
-        MonoBehaviour
+    [RequireComponent(typeof(NavMeshAgent))]
+    public class NavigationAgent : MonoBehaviour
     {
         private NavMeshAgent agent;
 
+        // Check whether the agent is ready to navigate.
+        public bool IsReady
+        {
+            get
+            {
+                return agent != null &&
+                       agent.isActiveAndEnabled &&
+                       agent.isOnNavMesh;
+            }
+        }
+
+        // Check whether the agent has reached its destination.
         public bool HasArrived
         {
             get
             {
-                if (agent == null)
+                if (!IsReady)
                     return false;
 
                 if (agent.pathPending)
                     return false;
 
-                return
-                    agent.remainingDistance <=
-                    agent.stoppingDistance;
+                if (!agent.hasPath)
+                    return false;
+
+                if (agent.pathStatus !=
+                    NavMeshPathStatus.PathComplete)
+                    return false;
+
+                return agent.remainingDistance <=
+                       agent.stoppingDistance;
             }
         }
 
         private void Awake()
         {
-            agent =
-                GetComponent<NavMeshAgent>();
+            Configure();
         }
 
+        // Initialize the NavMeshAgent component.
         public void Configure()
         {
             if (agent == null)
             {
-                agent =
-                    GetComponent<NavMeshAgent>();
+                agent = GetComponent<NavMeshAgent>();
             }
         }
 
-        public void MoveTo(
-            Vector3 position)
+        // Move the enemy to a destination.
+        // Returns true if the destination request is accepted.
+        public bool MoveTo(Vector3 position)
         {
-            if (agent == null)
-                return;
-
-            if (!agent.isOnNavMesh)
-                return;
+            if (!IsReady)
+                return false;
 
             agent.isStopped = false;
 
-            agent.SetDestination(
-                position
-            );
+            return agent.SetDestination(position);
         }
 
+        // Stop the enemy's movement.
         public void Stop()
         {
-            if (agent == null)
-                return;
-
-            if (!agent.isOnNavMesh)
+            if (!IsReady)
                 return;
 
             agent.isStopped = true;
+        }
+
+        // Move an existing agent to another valid NavMesh position.
+        public bool TryWarp(Vector3 position)
+        {
+            if (!IsReady)
+                return false;
+
+            return agent.Warp(position);
         }
     }
 }

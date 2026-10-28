@@ -1,103 +1,106 @@
-using System.Collections.Generic;
+using System;
 using UnityEngine;
+using ZENGGame.World.Generation;
 
 namespace ZENGGame.World
 {
+    [RequireComponent(typeof(MapObjectFactory))]
     public sealed class GridMapGenerator : MonoBehaviour
     {
-        [SerializeField, Range(3, 31)] private int width = 11;
-        [SerializeField, Range(3, 31)] private int height = 11;
-        [SerializeField, Min(1f)] private float cellSize = 2f;
-        [SerializeField] private int seed = 12345;
-        [SerializeField] private GameObject floorPrefab;
-        [SerializeField] private GameObject wallPrefab;
+        [SerializeField] private MapGenerationSettings settings = new MapGenerationSettings();
+        [SerializeField] private MapObjectFactory objectFactory;
+        [SerializeField] private bool generateOnStart = true;
+        [SerializeField] private bool logDiagnostics = true;
+        private Transform generatedRoot;
+        private IMapGenerationStrategy strategy;
 
-        private bool[,] passages;
-        private readonly List<GameObject> generatedObjects = new List<GameObject>();
+        public MapData CurrentMap { get; private set; }
+        public event Action<MapData> MapGenerated;
+
+        private void Awake()
+        {
+            objectFactory = objectFactory != null ? objectFactory : GetComponent<MapObjectFactory>();
+            strategy = new BSPGenerationStrategy();
+        }
+        private void Start()
+        {
+            if (generateOnStart) Generate();
+        }
 
         [ContextMenu("Generate Map")]
         public void Generate()
         {
-            Clear();
-            int mapWidth = Mathf.Max(3, width | 1);
-            int mapHeight = Mathf.Max(3, height | 1);
-            passages = new bool[mapWidth, mapHeight];
-            CarveMaze(mapWidth, mapHeight);
-            BuildGeometry(mapWidth, mapHeight);
+            objectFactory = objectFactory != null ? objectFactory : GetComponent<MapObjectFactory>();
+            if (objectFactory == null || !objectFactory.IsConfigured)
+            {
+                Debug.LogError("Assign both prefab fields on MapObjectFactory.", this);
+                return;
+            }
+            try
+            {
+                settings.Validate();
+                int seed = settings.randomSeed ? Environment.TickCount : settings.seed;
+                if (strategy == null) strategy = new BSPGenerationStrategy();
+                // Calculate and validate before deleting the previous map.
+                MapData newMap = strategy.Generate(settings, seed);
+                Clear();
+                CurrentMap = newMap;
+                GameObject container = new GameObject("GeneratedMap");
+                generatedRoot = container.transform;
+                generatedRoot.SetParent(transform, false);
+                BuildMap(newMap);
+                if (logDiagnostics)
+                    Debug.Log($"BSP Map: seed={seed}, rooms={newMap.Rooms.Count}, " +
+                              $"graphEdges={newMap.Graph.Edges.Count}, BFS=PASS", this);
+                MapGenerated?.Invoke(newMap);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError("Map generation failed: " + ex.Message, this);
+            }
+        }
+
+        private void BuildMap(MapData map)
+        {
+            for (int x = 0; x < map.Width; x++)
+                for (int y = 0; y < map.Height; y++)
+                {
+                    if (map.IsFloor(x, y)) objectFactory.CreateFloor(x, y, generatedRoot);
+                    else if (AdjacentToFloor(map, x, y)) objectFactory.CreateWall(x, y, generatedRoot);
+                }
+        }
+        private static bool AdjacentToFloor(MapData map, int x, int y)
+        {
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                    if (map.IsFloor(x + dx, y + dy)) return true;
+            return false;
+        }
+        public Vector3 GetPlayerSpawnPosition(float yOffset = 1f)
+        {
+            if (CurrentMap == null || CurrentMap.Rooms.Count == 0)
+                return transform.position;
+            Vector2Int cell = CurrentMap.Rooms[0].Center;
+            return transform.TransformPoint(new Vector3(
+                cell.x * objectFactory.TileSize, yOffset, cell.y * objectFactory.TileSize));
         }
 
         [ContextMenu("Clear Map")]
         public void Clear()
         {
-            for (int i = generatedObjects.Count - 1; i >= 0; i--)
+            // Context menu in edit mode and repeated play-mode regeneration supported.
+            if (generatedRoot == null)
             {
-                if (generatedObjects[i] == null) continue;
-                if (Application.isPlaying) Destroy(generatedObjects[i]);
-                else DestroyImmediate(generatedObjects[i]);
+                Transform existing = transform.Find("GeneratedMap");
+                if (existing != null) generatedRoot = existing;
             }
-            generatedObjects.Clear();
-        }
-
-        private void CarveMaze(int mapWidth, int mapHeight)
-        {
-            System.Random random = new System.Random(seed);
-            Stack<Vector2Int> stack = new Stack<Vector2Int>();
-            Vector2Int start = new Vector2Int(1, 1);
-            passages[start.x, start.y] = true;
-            stack.Push(start);
-
-            Vector2Int[] directions =
+            if (generatedRoot != null)
             {
-                new Vector2Int(2, 0), new Vector2Int(-2, 0),
-                new Vector2Int(0, 2), new Vector2Int(0, -2)
-            };
-
-            while (stack.Count > 0)
-            {
-                Vector2Int current = stack.Peek();
-                List<Vector2Int> candidates = new List<Vector2Int>();
-                foreach (Vector2Int direction in directions)
-                {
-                    Vector2Int next = current + direction;
-                    if (next.x > 0 && next.y > 0 && next.x < mapWidth - 1 && next.y < mapHeight - 1 && !passages[next.x, next.y])
-                        candidates.Add(next);
-                }
-
-                if (candidates.Count == 0)
-                {
-                    stack.Pop();
-                    continue;
-                }
-
-                Vector2Int chosen = candidates[random.Next(candidates.Count)];
-                Vector2Int between = new Vector2Int((current.x + chosen.x) / 2, (current.y + chosen.y) / 2);
-                passages[between.x, between.y] = true;
-                passages[chosen.x, chosen.y] = true;
-                stack.Push(chosen);
+                if (Application.isPlaying) Destroy(generatedRoot.gameObject);
+                else DestroyImmediate(generatedRoot.gameObject);
+                generatedRoot = null;
             }
-        }
-
-        private void BuildGeometry(int mapWidth, int mapHeight)
-        {
-            for (int x = 0; x < mapWidth; x++)
-            {
-                for (int z = 0; z < mapHeight; z++)
-                {
-                    Vector3 position = transform.position + new Vector3(x * cellSize, 0f, z * cellSize);
-                    if (passages[x, z]) CreateCell(floorPrefab, PrimitiveType.Cube, position + Vector3.down * 0.05f, new Vector3(cellSize, 0.1f, cellSize), "Floor");
-                    else CreateCell(wallPrefab, PrimitiveType.Cube, position + Vector3.up, new Vector3(cellSize, 2f, cellSize), "Wall");
-                }
-            }
-        }
-
-        private void CreateCell(GameObject prefab, PrimitiveType fallbackType, Vector3 position, Vector3 scale, string objectName)
-        {
-            GameObject instance = prefab != null ? Instantiate(prefab, position, Quaternion.identity, transform) : GameObject.CreatePrimitive(fallbackType);
-            instance.name = objectName;
-            instance.transform.SetParent(transform);
-            instance.transform.position = position;
-            if (prefab == null) instance.transform.localScale = scale;
-            generatedObjects.Add(instance);
+            CurrentMap = null;
         }
     }
 }

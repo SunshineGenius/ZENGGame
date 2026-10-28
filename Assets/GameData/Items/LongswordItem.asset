@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c619ca48a5e980478a38b5c6e692403, type: 3}
+  m_Name: LongswordItem
+  m_EditorClassIdentifier: Assembly-CSharp::ZENGGame.Inventory.ItemDefinition
+  itemId: weapon.longsword
+  displayName: Longsword
+  description: A steel longsword suitable for one-handed or two-handed combat.
+  icon: {fileID: 0}
+  maxStack: 1
+  equipmentKind: 1
+  damageBonus: 5
+  rangeBonus: 1

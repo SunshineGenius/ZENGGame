@@ -1,29 +1,31 @@
+
 using UnityEngine;
 using ZENGGame.Character;
+using ZENGGame.Combat;
 
 namespace ZENGGame.Combat.Strategies
 {
-    public sealed class MeleeAttackStrategy :
-        IAttackStrategy
+    public sealed class MeleeAttackStrategy : IAttackStrategy
     {
         public void Execute(
             Creature attacker,
             Creature target,
             float attackPower)
         {
-            if (attacker == null ||
-                target == null)
-            {
+            if (attacker == null || target == null)
                 return;
-            }
 
-            if (!target.IsAlive)
+            if (!attacker.IsAlive || !target.IsAlive)
                 return;
 
             if (target.Health == null)
                 return;
 
-            target.Health.TakeDamage(
+            // Route damage through the centralized
+            // damage system to support shield blocking.
+            DamageResolver.DealDamage(
+                attacker,
+                target,
                 attackPower
             );
 
@@ -31,9 +33,9 @@ namespace ZENGGame.Combat.Strategies
                 attacker.name +
                 " performed melee attack on " +
                 target.name +
-                " for " +
+                " with " +
                 attackPower +
-                " damage."
+                " raw damage."
             );
         }
     }

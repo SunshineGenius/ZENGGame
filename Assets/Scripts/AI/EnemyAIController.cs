@@ -275,5 +275,33 @@ namespace ZENGGame.AI
                 StunnedState
             );
         }
+
+        //后续完成项目将其删除 从这段开始
+        private void OnGUI()
+        {
+            if (StateMachine == null ||
+                StateMachine.CurrentState == null)
+                return;
+
+            Vector3 screenPosition =
+                Camera.main != null
+                ? Camera.main.WorldToScreenPoint(
+                    transform.position + Vector3.up * 2.5f)
+                : Vector3.zero;
+
+            if (screenPosition.z <= 0f)
+                return;
+
+            GUI.Label(
+                new Rect(
+                    screenPosition.x - 50f,
+                    Screen.height - screenPosition.y,
+                    120f,
+                    25f),
+                StateMachine.CurrentState.GetType().Name
+            );
+        }
+
+        //后续完成项目将其删除 到这段结束
     }
 }
