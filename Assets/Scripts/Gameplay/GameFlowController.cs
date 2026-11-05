@@ -1,7 +1,6 @@
 
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
 using ZENGGame.Character;
 using ZENGGame.Tasks;
 
@@ -10,26 +9,35 @@ namespace ZENGGame.Gameplay
     public sealed class GameFlowController : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField] private Creature player;
-        [SerializeField] private TaskManager taskManager;
-        [SerializeField] private TaskDefinition mainTask;
-        [SerializeField] private TMP_Text objectiveText;
+        [SerializeField]
+        private Creature player;
+
+        [SerializeField]
+        private MissionRunController missionRun;
 
         [Header("Result Panels")]
-        [SerializeField] private GameObject victoryPanel;
-        [SerializeField] private GameObject gameOverPanel;
+        [SerializeField]
+        private GameObject victoryPanel;
+
+        [SerializeField]
+        private GameObject gameOverPanel;
 
         [Header("Scenes")]
-        [SerializeField] private string mainMenuScene = "MainMenu";
+        [SerializeField]
+        private string mainMenuScene = "MainMenu";
 
         public bool IsEnded { get; private set; }
 
         private void Awake()
         {
             Time.timeScale = 1f;
+            IsEnded = false;
 
-            if (taskManager == null)
-                taskManager = FindFirstObjectByType<TaskManager>();
+            if (missionRun == null)
+            {
+                missionRun =
+                    FindAnyObjectByType<MissionRunController>();
+            }
 
             if (victoryPanel != null)
                 victoryPanel.SetActive(false);
@@ -38,115 +46,134 @@ namespace ZENGGame.Gameplay
                 gameOverPanel.SetActive(false);
         }
 
-        private void Start()
-        {
-            if (taskManager != null && mainTask != null)
-            {
-                taskManager.StartTask(mainTask);
-                RefreshObjective();
-            }
-            else
-            {
-                Debug.LogWarning(
-                    "GameFlowController: Task references missing.",
-                    this);
-            }
-        }
-
         private void OnEnable()
         {
-            if (taskManager == null)
-                taskManager = FindFirstObjectByType<TaskManager>();
+            if (missionRun == null)
+            {
+                missionRun =
+                    FindAnyObjectByType<MissionRunController>();
+            }
 
-            if (taskManager != null)
-                taskManager.TaskChanged += OnTaskChanged;
+            if (missionRun != null)
+            {
+                missionRun.AllObjectivesCompleted
+                    += OnAllObjectivesCompleted;
+            }
         }
 
-        private void OnDisable()
+        private void Start()
         {
-            if (taskManager != null)
-                taskManager.TaskChanged -= OnTaskChanged;
+            if (missionRun == null)
+            {
+                Debug.LogError(
+                    "GameFlowController: " +
+                    "MissionRunController is missing.",
+                    this);
+
+                return;
+            }
+
+            Debug.Log(
+                "GameFlowController: " +
+                "Multi-objective mission system ready.",
+                this);
+
+            // Handle objectives that may already
+            // have been completed before Start().
+            CheckMissionCompletion();
         }
 
         private void Update()
         {
-            if (IsEnded || player == null)
+            if (IsEnded)
                 return;
 
-            if (!player.IsAlive)
-                ShowGameOver();
-        }
-
-        private void OnTaskChanged(TaskProgress progress)
-        {
-            if (progress == null || mainTask == null)
-                return;
-
-            if (progress.definition != mainTask)
-                return;
-
-            RefreshObjective();
-
-            if (progress.IsCompleted && !IsEnded)
-                ShowVictory();
-        }
-
-        private void RefreshObjective()
-        {
-            if (objectiveText == null || mainTask == null)
-                return;
-
-            int current = 0;
-
-            if (taskManager != null)
+            // Player death takes priority over victory.
+            if (player != null && !player.IsAlive)
             {
-                foreach (TaskProgress progress
-                         in taskManager.ActiveTasks)
-                {
-                    if (progress.definition == mainTask)
-                    {
-                        current = progress.currentAmount;
-                        break;
-                    }
-                }
+                ShowGameOver();
+                return;
             }
 
-            objectiveText.text =
-                $"{mainTask.title}: " +
-                $"{current}/{mainTask.requiredAmount}";
+            // Safety check in addition to the event.
+            CheckMissionCompletion();
+        }
+
+        private void OnAllObjectivesCompleted()
+        {
+            CheckMissionCompletion();
+        }
+
+        private void CheckMissionCompletion()
+        {
+            if (IsEnded || missionRun == null)
+                return;
+
+            if (!missionRun.AllCompleted)
+                return;
+
+            if (player == null || !player.IsAlive)
+            {
+                if (player != null && !player.IsAlive)
+                    ShowGameOver();
+
+                return;
+            }
+
+            ShowVictory();
         }
 
         private void ShowVictory()
         {
+            if (IsEnded)
+                return;
+
             IsEnded = true;
+
+            if (gameOverPanel != null)
+                gameOverPanel.SetActive(false);
 
             if (victoryPanel != null)
                 victoryPanel.SetActive(true);
 
             Time.timeScale = 0f;
+
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
-            Debug.Log("GAME RESULT: VICTORY");
+            Debug.Log(
+                "GAME RESULT: VICTORY. " +
+                "All mission objectives completed.",
+                this);
         }
 
         private void ShowGameOver()
         {
+            if (IsEnded)
+                return;
+
             IsEnded = true;
+
+            if (victoryPanel != null)
+                victoryPanel.SetActive(false);
 
             if (gameOverPanel != null)
                 gameOverPanel.SetActive(true);
 
             Time.timeScale = 0f;
+
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
-            Debug.Log("GAME RESULT: GAME OVER");
+            Debug.Log(
+                "GAME RESULT: GAME OVER.",
+                this);
         }
 
         public void Retry()
         {
             Time.timeScale = 1f;
+
             SceneManager.LoadScene(
                 SceneManager.GetActiveScene().name);
         }
@@ -154,7 +181,17 @@ namespace ZENGGame.Gameplay
         public void ReturnToMainMenu()
         {
             Time.timeScale = 1f;
+
             SceneManager.LoadScene(mainMenuScene);
+        }
+
+        private void OnDisable()
+        {
+            if (missionRun != null)
+            {
+                missionRun.AllObjectivesCompleted
+                    -= OnAllObjectivesCompleted;
+            }
         }
     }
 }

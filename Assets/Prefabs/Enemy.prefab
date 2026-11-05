@@ -24,6 +24,7 @@ GameObject:
   - component: {fileID: 4073234312664117454}
   - component: {fileID: 7586002189246242429}
   - component: {fileID: 9195936283391814301}
+  - component: {fileID: 8583814802514989965}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -319,6 +320,20 @@ MonoBehaviour:
   animateOnAttackEvent: 0
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.2
+--- !u!114 &8583814802514989965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2399974305621471577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a4420b40fe9eb499d98f9c4913dce4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZENGGame.Tasks.EnemyKillReporter
+  creature: {fileID: 1574546248708611614}
+  eliminationTaskId: eliminate_enemies
 --- !u!1 &3345734762814489321
 GameObject:
   m_ObjectHideFlags: 0

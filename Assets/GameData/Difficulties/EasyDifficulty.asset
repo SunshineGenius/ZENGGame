@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bb26fed54ecbdd4faff04e12054a96c, type: 3}
+  m_Name: EasyDifficulty
+  m_EditorClassIdentifier: Assembly-CSharp::ZENGGame.GameSetup.DifficultyDefinition
+  level: 0
+  mapWidth: 48
+  mapHeight: 48
+  bspSplitDepth: 3
+  enemyCount: 4
+  enemyHealthMultiplier: 0.8
+  enemyDamageMultiplier: 0.8
+  crystalGoal: 2
+  eliminationGoal: 2
+  expeditionCrystalGoal: 2
+  expeditionEliminationGoal: 2
+  expeditionRequiresAltar: 0
