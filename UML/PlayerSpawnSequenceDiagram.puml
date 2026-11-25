@@ -1,0 +1,33 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+participant GridMapGenerator
+participant MapSpawnCoordinator
+participant NavMeshSurface
+participant Player
+participant SpawnManager
+
+GridMapGenerator -> MapSpawnCoordinator : MapGenerated(map)
+
+MapSpawnCoordinator -> NavMeshSurface : BuildNavMesh()
+NavMeshSurface --> MapSpawnCoordinator : Navigation data
+
+MapSpawnCoordinator -> MapSpawnCoordinator : Check NavMesh availability
+MapSpawnCoordinator -> MapSpawnCoordinator : Sample player spawn position
+
+alt Valid position
+    MapSpawnCoordinator -> Player : Disable CharacterController
+    MapSpawnCoordinator -> Player : Set player position
+    MapSpawnCoordinator -> Player : Enable CharacterController
+    MapSpawnCoordinator -> SpawnManager : SpawnFromMap(map)
+else Invalid position
+    MapSpawnCoordinator -> MapSpawnCoordinator : Log error and stop
+end
+
+@enduml

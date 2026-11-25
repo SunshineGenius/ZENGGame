@@ -1,0 +1,43 @@
+
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+
+start
+
+:Load Game Parameters;
+:Initialize Game Session;
+:Generate Game Map;
+:Initialize Navigation, Player and Enemies;
+
+repeat
+
+    fork
+        :Process Player Input;
+        :Move, Attack and Interact;
+    fork again
+        :Update Enemy AI;
+        :Patrol, Chase or Attack;
+    fork again
+        :Process Game Events;
+        :Update Inventory and Task Progress;
+    end fork
+
+    :Update Character Status and UI;
+    :Evaluate Game Conditions;
+
+repeat while (Game Over?) is (No)
+-> Yes;
+
+if (Victory Condition Met?) then (Yes)
+    :Display Victory Screen;
+else (No)
+    :Display Defeat Screen;
+endif
+
+stop
+
+@enduml

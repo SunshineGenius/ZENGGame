@@ -1,0 +1,43 @@
+
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+top to bottom direction
+
+package "Enemy AI System" {
+
+    rectangle "State Pattern" as State
+
+    rectangle "Finite State Machine\n\nPatrol / Chase / Attack" as FSM
+
+    State ..> FSM : implementation
+}
+
+package "Combat System" {
+
+    rectangle "Strategy Pattern" as Strategy
+
+    rectangle "CombatComponent\n\nAttack Strategies" as Combat
+
+    Strategy ..> Combat : implementation
+}
+
+package "Map Generation System" {
+
+    rectangle "Factory-Based Design" as Factory
+
+    rectangle "GridMapGenerator\nMapData\nMapObjectFactory" as Map
+
+    Factory ..> Map : implementation
+}
+
+State -[hidden]right-> Strategy
+Strategy -[hidden]right-> Factory
+
+@enduml

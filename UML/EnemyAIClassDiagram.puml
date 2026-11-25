@@ -1,0 +1,59 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+
+
+class EnemyAIController {
+    - stateMachine : EnemyStateMachine
+    - currentTarget : Transform
+    --
+    + InitializeStates()
+    + UpdateAI()
+    + ChangeState(state : EnemyState)
+}
+
+class EnemyStateMachine {
+    - currentState : EnemyState
+    --
+    + ChangeState(state : EnemyState)
+    + Update()
+}
+
+abstract class EnemyState {
+    # controller : EnemyAIController
+    --
+    + Enter()
+    + Update()
+    + Exit()
+}
+
+class IdleState
+class PatrolState
+class ChaseState
+class AttackState
+class InvestigateState
+class RetreatState
+class StunnedState
+class DeadState
+
+EnemyAIController --> EnemyStateMachine : manages
+EnemyAIController --> EnemyState : owns states
+EnemyStateMachine --> EnemyState : currentState
+
+EnemyState <|-- IdleState
+EnemyState <|-- PatrolState
+EnemyState <|-- ChaseState
+EnemyState <|-- AttackState
+EnemyState <|-- InvestigateState
+EnemyState <|-- RetreatState
+EnemyState <|-- StunnedState
+EnemyState <|-- DeadState
+
+@enduml

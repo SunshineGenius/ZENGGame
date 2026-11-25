@@ -1,0 +1,80 @@
+
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+
+top to bottom direction
+
+abstract class Creature {
+    + Health : HealthComponent
+    + Movement : MovementComponent
+    + Stamina : StaminaComponent
+    + Combat : CombatComponent
+    + IsAlive : bool
+    --
+    + Initialize() : void
+}
+
+class HumanoidCreature {
+}
+
+class PlayerController {
+    - controlledCharacter : HumanoidCreature
+    --
+    - HandleMovement() : void
+    - RequestAttack(heavy : bool) : void
+    + AnimationAttackHit() : void
+}
+
+class HealthComponent {
+    + CurrentHealth : float
+    + MaxHealth : float
+    + IsDead : bool
+    --
+    + TakeDamage()
+    + Heal(amount : float)
+}
+
+class MovementComponent {
+    + Configure(speed : float)
+    + Move(worldDirection : Vector3)
+}
+
+class StaminaComponent {
+    + CurrentStamina : float
+    + MaxStamina : float
+    --
+    + HasEnough()
+    + Consume()
+    + Restore()
+}
+
+class CombatComponent {
+    + AttackRange : float
+    + AttackPower : float
+    --
+    + TryBeginAnimatedAttack(heavy : bool)
+    + ResolveAnimatedHit(target : Creature)
+}
+
+Creature <|-- HumanoidCreature
+
+PlayerController --> HumanoidCreature : controls
+
+Creature --> HealthComponent
+Creature --> MovementComponent
+Creature --> StaminaComponent
+Creature --> CombatComponent
+
+HealthComponent -[hidden]right-> MovementComponent
+MovementComponent -[hidden]right-> StaminaComponent
+StaminaComponent -[hidden]right-> CombatComponent
+
+@enduml

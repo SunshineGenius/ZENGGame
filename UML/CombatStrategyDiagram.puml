@@ -1,0 +1,50 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 35
+
+
+class CombatComponent {
+    - attackStrategy : IAttackStrategy
+    - attackPending : bool
+    - pendingHeavy : bool
+    - pendingDamage : float
+    --
+    + SetStrategy(strategy : IAttackStrategy)
+    + TryBeginAnimatedAttack(heavy : bool)
+    + ResolveAnimatedHit(target : Creature) : bool
+}
+
+interface IAttackStrategy {
+    + Execute(attacker : Creature, target : Creature, damage : float)
+}
+
+class MeleeAttackStrategy
+class HeavyAttackStrategy
+class RangedAttackStrategy
+class AreaAttackStrategy
+
+class StaminaComponent
+class EquipmentComponent
+class DamageResolver
+class HealthComponent
+
+CombatComponent --> IAttackStrategy : current strategy
+CombatComponent --> StaminaComponent : consumes stamina
+CombatComponent --> EquipmentComponent : reads bonuses
+
+IAttackStrategy <|.. MeleeAttackStrategy
+IAttackStrategy <|.. HeavyAttackStrategy
+IAttackStrategy <|.. RangedAttackStrategy
+IAttackStrategy <|.. AreaAttackStrategy
+
+MeleeAttackStrategy --> DamageResolver : deals damage
+HeavyAttackStrategy --> HealthComponent : deals damage
+
+@enduml

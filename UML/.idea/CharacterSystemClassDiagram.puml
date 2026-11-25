@@ -1,0 +1,72 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam defaultFontName Arial
+
+title Figure 4.2 Class Diagram of the Character System
+
+class Creature {
+    +health : float
+    +moveSpeed : float
+    +isDead : bool
+}
+
+class HumanoidCreature {
+    +healthComponent : HealthComponent
+    +movementComponent : MovementComponent
+    +staminaComponent : StaminaComponent
+    +combatComponent : CombatComponent
+}
+
+class HealthComponent {
+    +currentHealth : float
+    +maxHealth : float
+    +TakeDamage()
+    +Heal()
+}
+
+class MovementComponent {
+    +moveSpeed : float
+    +Move()
+    +Rotate()
+}
+
+class StaminaComponent {
+    +currentStamina : float
+    +maxStamina : float
+    +Consume()
+    +Recover()
+}
+
+class CombatComponent {
+    +lightAttackCost : float
+    +heavyAttackCost : float
+    +Attack()
+    +Block()
+}
+
+class PlayerController {
+    +HandleInput()
+    +ControlPlayer()
+}
+
+class EnemyAIController {
+    +Patrol()
+    +Chase()
+    +AttackTarget()
+}
+
+Creature <|-- HumanoidCreature
+
+HumanoidCreature *-- HealthComponent
+HumanoidCreature *-- MovementComponent
+HumanoidCreature *-- StaminaComponent
+HumanoidCreature *-- CombatComponent
+
+PlayerController --> HumanoidCreature : controls
+EnemyAIController --> HumanoidCreature : controls
+
+@enduml

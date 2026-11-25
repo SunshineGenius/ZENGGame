@@ -1,0 +1,42 @@
+
+@startuml
+
+skinparam componentStyle uml2
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+top to bottom direction
+
+rectangle "Unity 3D RPG Game" {
+
+    component "Character System" as Character
+    component "Combat System" as Combat
+    component "Enemy AI System" as AI
+    component "Map Generation System" as Map
+    component "Inventory System" as Inventory
+
+    component "User Interface" as UI
+    component "Task System" as Task
+    component "Game Flow System" as Flow
+
+    UI ..> Character
+    UI ..> Inventory
+    UI ..> Flow
+
+    Flow ..> Map
+    Flow ..> Task
+
+    Combat ..> Character
+    Combat ..> Inventory
+
+    AI ..> Character
+    AI ..> Combat
+
+    Map ..> Character
+    Task ..> Character
+}
+
+@enduml

@@ -1,4 +1,6 @@
+
 using UnityEngine;
+using UnityEngine.EventSystems;
 using ZENGGame.Character;
 
 namespace ZENGGame.Player
@@ -6,121 +8,213 @@ namespace ZENGGame.Player
     public sealed class PlayerController : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField] private HumanoidCreature controlledCharacter;
-        [SerializeField] private Transform cameraTransform;
-        [SerializeField] private Animator characterAnimator;
+        [SerializeField]
+        private HumanoidCreature controlledCharacter;
+
+        [SerializeField]
+        private Transform cameraTransform;
 
         [Header("Melee Targeting")]
-        [SerializeField, Min(0.5f)] private float searchRadius = 2.5f;
-        [SerializeField, Range(1f, 180f)] private float attackArc = 120f;
-        [SerializeField] private LayerMask targetLayers = ~0;
+        [SerializeField, Min(0.5f)]
+        private float searchRadius = 2.5f;
 
-        [Header("Animation (optional)")]
-        [SerializeField] private bool useAnimationEvents = false;
-        [SerializeField] private string normalTrigger = "Attack";
-        [SerializeField] private string heavyTrigger = "HeavyAttack";
-        [SerializeField, Min(0.1f)] private float animationHitTimeout = 1f;
+        [SerializeField, Range(1f, 180f)]
+        private float attackArc = 120f;
 
-        private Creature pendingTarget;
-        private bool pendingHeavy;
-        private float pendingExpiry;
-        private bool attackPending;
-        private readonly Collider[] hits = new Collider[48];
+        [SerializeField]
+        private LayerMask targetLayers = ~0;
+
+        [Header("UI Input Blocking")]
+        [SerializeField]
+        private GameObject inventoryPanel;
+
+        [Header("Debug")]
+        [SerializeField]
+        private bool logAttacks = false;
+
+        private readonly Collider[] hits = new Collider[64];
 
         private void Awake()
         {
-            if (controlledCharacter == null) controlledCharacter = GetComponent<HumanoidCreature>();
-            if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
-            if (characterAnimator == null) characterAnimator = GetComponentInChildren<Animator>();
+            if (controlledCharacter == null)
+                controlledCharacter =
+                    GetComponent<HumanoidCreature>();
+
+            if (cameraTransform == null &&
+                Camera.main != null)
+                cameraTransform = Camera.main.transform;
         }
 
         private void Update()
         {
-            if (controlledCharacter == null || !controlledCharacter.IsAlive) return;
+            if (controlledCharacter == null ||
+                !controlledCharacter.IsAlive)
+                return;
+
+            if (Time.timeScale == 0f)
+                return;
+
+            if (inventoryPanel != null &&
+                inventoryPanel.activeInHierarchy)
+                return;
+
             HandleMovement();
-            if (attackPending && Time.time > pendingExpiry) ClearPendingAttack();
-            if (Input.GetMouseButtonDown(0)) RequestAttack(false);
-            if (Input.GetMouseButtonDown(1)) RequestAttack(true);
+
+            if (EventSystem.current != null &&
+                EventSystem.current.IsPointerOverGameObject())
+                return;
+
+            if (Input.GetMouseButtonDown(0))
+                RequestAttack(false);
+
+            if (Input.GetMouseButtonDown(1))
+                RequestAttack(true);
         }
 
         private void HandleMovement()
         {
-            if (controlledCharacter.Movement == null) return;
+            if (controlledCharacter.Movement == null)
+                return;
+
             float horizontal = Input.GetAxisRaw("Horizontal");
             float vertical = Input.GetAxisRaw("Vertical");
-            Vector3 forward = cameraTransform != null ? Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized : Vector3.forward;
-            Vector3 right = cameraTransform != null ? Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized : Vector3.right;
-            controlledCharacter.Movement.Move(forward * vertical + right * horizontal);
-            if (characterAnimator != null) characterAnimator.SetFloat("Speed", Mathf.Clamp01(new Vector2(horizontal, vertical).magnitude));
+
+            Vector3 forward = cameraTransform != null
+                ? Vector3.ProjectOnPlane(
+                    cameraTransform.forward, Vector3.up).normalized
+                : Vector3.forward;
+
+            Vector3 right = cameraTransform != null
+                ? Vector3.ProjectOnPlane(
+                    cameraTransform.right, Vector3.up).normalized
+                : Vector3.right;
+
+            Vector3 direction =
+                forward * vertical + right * horizontal;
+
+            direction = Vector3.ClampMagnitude(direction, 1f);
+
+            controlledCharacter.Movement.Move(direction);
         }
 
         private void RequestAttack(bool heavy)
         {
-            if (controlledCharacter.Combat == null || !controlledCharacter.Combat.CanAttack || attackPending) return;
-            Creature target = FindTarget();
-            if (target == null) return;
+            if (controlledCharacter.Combat == null)
+                return;
 
-            if (useAnimationEvents && characterAnimator != null && characterAnimator.runtimeAnimatorController != null)
+            // Start animation regardless of whether
+            // an enemy is currently in range.
+            bool started =
+                controlledCharacter.Combat
+                    .TryBeginAnimatedAttack(heavy);
+
+            if (logAttacks)
             {
-                pendingTarget = target;
-                pendingHeavy = heavy;
-                attackPending = true;
-                pendingExpiry = Time.time + animationHitTimeout;
-                characterAnimator.SetTrigger(heavy ? heavyTrigger : normalTrigger);
-            }
-            else
-            {
-                ExecuteAttack(target, heavy);
-                if (characterAnimator != null && characterAnimator.runtimeAnimatorController != null)
-                    characterAnimator.SetTrigger(heavy ? heavyTrigger : normalTrigger);
+                Debug.Log(
+                    $"Player attack requested: " +
+                    $"heavy={heavy}, started={started}",
+                    this);
             }
         }
 
-        // Attach this method as an Animation Event at the actual hit frame.
-        // Enable 'Use Animation Events' only after both clips contain this event.
+        // Called by AttackAnimationEventRelay
+        // at the actual impact frame.
         public void AnimationAttackHit()
         {
-            if (!attackPending) return;
-            if (pendingTarget != null) ExecuteAttack(pendingTarget, pendingHeavy);
-            ClearPendingAttack();
-        }
+            if (controlledCharacter == null ||
+                controlledCharacter.Combat == null)
+                return;
 
-        private void ExecuteAttack(Creature target, bool heavy)
-        {
-            if (target == null || !target.IsAlive) return;
-            bool successful = heavy
-                ? controlledCharacter.Combat.TryHeavyAttack(target)
-                : controlledCharacter.Combat.TryAttack(target);
-            if (!successful) Debug.Log("Attack rejected (range, cooldown, stamina, or target).", this);
-        }
+            if (!controlledCharacter.Combat.HasPendingAttack)
+                return;
 
-        private void ClearPendingAttack()
-        {
-            attackPending = false;
-            pendingTarget = null;
+            Creature target = FindTarget();
+
+            bool hit = controlledCharacter.Combat
+                .ResolveAnimatedHit(target);
+
+            if (logAttacks)
+            {
+                Debug.Log(
+                    $"Animation hit frame: " +
+                    $"target={(target != null ? target.name : "None")}, " +
+                    $"hit={hit}",
+                    this);
+            }
         }
 
         private Creature FindTarget()
         {
-            Vector3 origin = transform.position + Vector3.up;
+            if (controlledCharacter.Combat == null)
+                return null;
+
+            float effectiveRange = Mathf.Max(
+                searchRadius,
+                controlledCharacter.Combat.AttackRange);
+
+            Vector3 origin =
+                transform.position + Vector3.up;
+
             Vector3 facing = cameraTransform != null
-                ? Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized
-                : Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
-            if (facing.sqrMagnitude < 0.001f) facing = transform.forward;
-            int count = Physics.OverlapSphereNonAlloc(origin, searchRadius, hits, targetLayers, QueryTriggerInteraction.Ignore);
+                ? Vector3.ProjectOnPlane(
+                    cameraTransform.forward, Vector3.up).normalized
+                : Vector3.ProjectOnPlane(
+                    transform.forward, Vector3.up).normalized;
+
+            if (facing.sqrMagnitude < 0.001f)
+                facing = transform.forward;
+
+            int count = Physics.OverlapSphereNonAlloc(
+                origin,
+                effectiveRange + 0.5f,
+                hits,
+                targetLayers,
+                QueryTriggerInteraction.Ignore);
+
             Creature best = null;
-            float bestDistance = float.PositiveInfinity;
+            float closest = float.PositiveInfinity;
+
             for (int i = 0; i < count; i++)
             {
-                Creature candidate = hits[i].GetComponentInParent<Creature>();
-                if (candidate == null || candidate == controlledCharacter || !candidate.IsAlive) continue;
-                Vector3 direction = candidate.transform.position - transform.position;
+                Collider collider = hits[i];
+
+                if (collider == null)
+                    continue;
+
+                Creature candidate =
+                    collider.GetComponentInParent<Creature>();
+
+                if (candidate == null ||
+                    candidate == controlledCharacter ||
+                    !candidate.IsAlive)
+                    continue;
+
+                if (!controlledCharacter.Combat
+                    .IsTargetInRange(candidate))
+                    continue;
+
+                Vector3 direction =
+                    candidate.transform.position -
+                    transform.position;
+
                 direction.y = 0f;
-                if (direction.sqrMagnitude < 0.001f) continue;
-                if (Vector3.Angle(facing, direction) > attackArc * 0.5f) continue;
-                float distance = direction.sqrMagnitude;
-                if (distance < bestDistance) { bestDistance = distance; best = candidate; }
+
+                if (direction.sqrMagnitude < 0.001f)
+                    continue;
+
+                if (Vector3.Angle(facing, direction) >
+                    attackArc * 0.5f)
+                    continue;
+
+                float sqrDistance = direction.sqrMagnitude;
+
+                if (sqrDistance < closest)
+                {
+                    closest = sqrDistance;
+                    best = candidate;
+                }
             }
+
             return best;
         }
     }

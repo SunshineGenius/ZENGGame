@@ -1,0 +1,72 @@
+
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 35
+
+top to bottom direction
+
+class GridMapGenerator {
+    + CurrentMap : MapData
+    + MapGenerated
+    --
+    + Generate()
+}
+
+interface IMapGenerationStrategy {
+    + Generate(settings, seed) : MapData
+}
+
+class MapObjectFactory
+
+class MapGenerationSettings
+
+class BSPGenerationStrategy {
+    - Split(node, depth)
+    - CreateRooms(node)
+    - ConnectSubtrees(node)
+    - CarveCorridor(a, b)
+}
+
+class BSPNode {
+    + Bounds
+    + Left
+    + Right
+    + Room
+    + IsLeaf
+}
+
+class MapData {
+    + Rooms
+    + Graph
+    --
+    + IsFloor(x, y)
+    + SetFloor(x, y)
+}
+
+class MapConnectivityValidator
+
+class RoomData
+
+class RoomGraph
+
+GridMapGenerator --> IMapGenerationStrategy : uses
+GridMapGenerator --> MapObjectFactory : builds scene
+GridMapGenerator --> MapGenerationSettings : reads
+
+IMapGenerationStrategy <|.. BSPGenerationStrategy
+
+BSPGenerationStrategy --> BSPNode : splits
+BSPGenerationStrategy --> MapData : generates
+BSPGenerationStrategy ..> MapConnectivityValidator : validates
+
+MapData --> RoomData : contains
+MapData --> RoomGraph : stores
+
+@enduml

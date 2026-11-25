@@ -1,0 +1,79 @@
+
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+hide footbox
+
+actor Player
+
+participant PlayerController as PC
+participant CombatComponent as Combat
+participant StaminaComponent as Stamina
+participant Animator as Anim
+participant AttackAnimationEventRelay as Relay
+participant "Target\nHealthComponent" as Health
+
+== Phase 1: Attack Initiation ==
+
+Player -> PC : Mouse attack input
+
+PC -> Combat : TryBeginAnimatedAttack(heavy)
+
+Combat -> Combat : Check cooldown and attack conditions
+
+Combat -> Stamina : Consume(staminaCost)
+
+Stamina --> Combat : Consumption result
+
+alt Attack accepted
+
+    Combat -> Combat : Store pending attack
+
+    Combat -> Anim : AttackPerformed /\nHeavyAttackPerformed event
+
+    Combat --> PC : true
+
+    == Phase 2: Hit Resolution ==
+
+    note over Anim
+        Animation reaches
+        the impact frame
+    end note
+
+    Anim -> Relay : AnimationAttackHit()
+
+    Relay -> PC : AnimationAttackHit()
+
+    PC -> PC : FindTarget()
+
+    PC -> Combat : ResolveAnimatedHit(target)
+
+    Combat -> Combat : CancelPendingAttack()
+
+    alt Valid target
+
+        Combat -> Health : Execute damage strategy
+
+        Health -> Health : Update health
+
+        Combat --> PC : true
+
+    else No valid target
+
+        Combat --> PC : false
+
+    end
+
+else Attack rejected
+
+    Combat --> PC : false
+
+end
+
+@enduml

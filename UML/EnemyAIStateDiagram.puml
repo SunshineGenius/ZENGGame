@@ -1,0 +1,43 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+
+
+[*] --> Idle
+Idle --> Patrol : Start patrol
+
+Patrol --> Chase : Player detected
+Chase --> Attack : In attack range
+Attack --> Chase : Target out of range
+
+Chase --> Investigate : Target lost
+Investigate --> Patrol : Search finished
+Investigate --> Chase : Player detected again
+
+Chase --> Retreat : Low health
+Retreat --> Chase : Safe / recovered
+
+Idle --> Stunned : Stun effect
+Patrol --> Stunned : Stun effect
+Chase --> Stunned : Stun effect
+Attack --> Stunned : Stun effect
+Investigate --> Stunned : Stun effect
+Retreat --> Stunned : Stun effect
+
+Stunned --> Patrol : Recovered
+Stunned --> Chase : Recover with target visible
+
+Idle --> Dead : Health <= 0
+Patrol --> Dead : Health <= 0
+Chase --> Dead : Health <= 0
+Attack --> Dead : Health <= 0
+Investigate --> Dead : Health <= 0
+Retreat --> Dead : Health <= 0
+Stunned --> Dead : Health <= 0
+
+Dead --> [*]
+
+@enduml
