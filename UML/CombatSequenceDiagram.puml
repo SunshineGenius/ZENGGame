@@ -1,79 +1,180 @@
-
 @startuml
 
-skinparam monochrome true
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam sequenceMessageAlign center
-skinparam responseMessageBelowArrow true
+scale 1.8
+skinparam dpi 1080
+
 
 hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam sequenceParticipantFontSize 18
+skinparam sequenceMessageFontSize 16
+skinparam sequenceArrowThickness 1.2
+skinparam sequenceLifeLineBorderColor #777777
+skinparam sequenceLifeLineBackgroundColor #E6F0FA
+skinparam sequenceGroupBorderColor #555555
+skinparam sequenceGroupBackgroundColor #F7F7F7
+skinparam sequenceGroupFontStyle bold
+skinparam ParticipantPadding 24
+skinparam BoxPadding 12
 
-actor Player
-
-participant PlayerController as PC
-participant CombatComponent as Combat
-participant StaminaComponent as Stamina
-participant Animator as Anim
-participant AttackAnimationEventRelay as Relay
-participant "Target\nHealthComponent" as Health
+actor "Player" as P
+participant "PlayerController" as PC
+participant "CombatComponent" as CC
+participant "StaminaComponent" as SC
+participant "CharacterAnimationController" as CAC
+participant "Animator" as AN
+participant "AttackAnimationEventRelay" as EV
+participant "AttackStrategy" as ST
+participant "Target HealthComponent" as HP
 
 == Phase 1: Attack Initiation ==
 
-Player -> PC : Mouse attack input
+P -> PC: Mouse attack input
+activate PC
 
-PC -> Combat : TryBeginAnimatedAttack(heavy)
+PC -> CC: TryBeginAnimatedAttack(heavy)
+activate CC
 
-Combat -> Combat : Check cooldown and attack conditions
+CC -> CC: Check attack conditions
+activate CC
+deactivate CC
 
-Combat -> Stamina : Consume(staminaCost)
+alt Attack conditions valid
 
-Stamina --> Combat : Consumption result
+    CC -> SC: Consume(staminaCost)
+    activate SC
+    SC --> CC: true / false
+    deactivate SC
 
-alt Attack accepted
+    alt Sufficient stamina
 
-    Combat -> Combat : Store pending attack
+        CC -> CC: Store pending attack
+        activate CC
+        deactivate CC
 
-    Combat -> Anim : AttackPerformed /\nHeavyAttackPerformed event
+        CC -> CAC: AttackPerformed / HeavyAttackPerformed
+        activate CAC
 
-    Combat --> PC : true
+        CAC -> AN: SetTrigger(LightAttack / HeavyAttack)
+        activate AN
+        AN --> CAC: Trigger set
+        deactivate AN
 
-    == Phase 2: Hit Resolution ==
+        CAC --> CC: Event handled
+        deactivate CAC
 
-    note over Anim
-        Animation reaches
-        the impact frame
-    end note
+        CC --> PC: true
+        deactivate CC
 
-    Anim -> Relay : AnimationAttackHit()
+    else Insufficient stamina
 
-    Relay -> PC : AnimationAttackHit()
-
-    PC -> PC : FindTarget()
-
-    PC -> Combat : ResolveAnimatedHit(target)
-
-    Combat -> Combat : CancelPendingAttack()
-
-    alt Valid target
-
-        Combat -> Health : Execute damage strategy
-
-        Health -> Health : Update health
-
-        Combat --> PC : true
-
-    else No valid target
-
-        Combat --> PC : false
+        CC --> PC: false
+        deactivate CC
 
     end
 
-else Attack rejected
+else Attack conditions invalid
 
-    Combat --> PC : false
+    CC --> PC: false
+    deactivate CC
 
 end
+
+deactivate PC
+
+... Attack animation playback ...
+
+== Phase 2: Hit Resolution ==
+
+note over AN
+Animation reaches
+the impact frame
+end note
+
+AN -> EV: AnimationAttackHit()
+activate AN
+activate EV
+
+EV -> PC: AnimationAttackHit()
+activate PC
+
+PC -> PC: Check HasPendingAttack
+activate PC
+deactivate PC
+
+alt Pending attack exists
+
+    PC -> PC: FindTarget()
+    activate PC
+    deactivate PC
+
+    PC -> CC: ResolveAnimatedHit(target)
+    activate CC
+
+    CC -> CC: Check pending attack validity
+    activate CC
+    deactivate CC
+
+    alt Pending attack valid
+
+        CC -> CC: CancelPendingAttack()
+        activate CC
+        deactivate CC
+
+        alt Valid target in attack range
+
+            CC -> ST: Execute(attacker, target, damage)
+            activate ST
+
+            ST -> HP: Apply damage
+            activate HP
+
+            HP -> HP: Update health
+            activate HP
+            deactivate HP
+
+            HP --> ST: Damage processed
+            deactivate HP
+
+            ST --> CC: Return
+            deactivate ST
+
+            CC --> PC: true
+
+        else Invalid or missing target
+
+            CC --> PC: false
+
+        end
+
+    else Attack expired or owner invalid
+
+        CC -> CC: CancelPendingAttack()
+        activate CC
+        deactivate CC
+
+        CC --> PC: false
+
+    end
+
+    deactivate CC
+
+else No pending attack
+
+    note right of PC
+    Ignore the event
+    end note
+
+end
+
+PC --> EV: Return
+deactivate PC
+
+EV --> AN: Return
+deactivate EV
+deactivate AN
 
 @enduml

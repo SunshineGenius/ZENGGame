@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CoverageReport scope="Summary">
+  <Summary>
+    <Generatedon>2026/12/7 - 18:27:29</Generatedon>
+    <Parser>MultiReportParser (2x OpenCoverParser)</Parser>
+    <Assemblies>3</Assemblies>
+    <Classes>107</Classes>
+    <Files>107</Files>
+    <Coveredlines>3273</Coveredlines>
+    <Uncoveredlines>2285</Uncoveredlines>
+    <Coverablelines>5558</Coverablelines>
+    <Totallines>10664</Totallines>
+    <Linecoverage>58.8</Linecoverage>
+    <Coveredbranches>0</Coveredbranches>
+    <Totalbranches>0</Totalbranches>
+    <Coveredmethods>683</Coveredmethods>
+    <Totalmethods>923</Totalmethods>
+    <Methodcoverage>73.9</Methodcoverage>
+  </Summary>
+  <Coverage>
+    <Assembly name="Assembly-CSharp-Editor" classes="3" coverage="0" coveredlines="0" coverablelines="545" totallines="1105" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="42" methodcoverage="0">
+      <Class name="ReadmeEditor" coverage="0" coveredlines="0" coverablelines="140" totallines="242" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="14" methodcoverage="0" />
+      <Class name="UMLGenerator" coverage="0" coveredlines="0" coverablelines="258" totallines="626" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="15" methodcoverage="0" />
+      <Class name="ZENGGame.EditorTools.ZengUmlGeneratorWindow" coverage="0" coveredlines="0" coverablelines="147" totallines="237" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="13" methodcoverage="0" />
+    </Assembly>
+    <Assembly name="NewAssembly" classes="79" coverage="43.1" coveredlines="1318" coverablelines="3055" totallines="6527" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="320" totalmethods="516" methodcoverage="62">
+      <Class name="ZENGGame.AI.EnemyAIController" coverage="81" coveredlines="90" coverablelines="111" totallines="307" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="34" totalmethods="36" methodcoverage="94.4" />
+      <Class name="ZENGGame.AI.EnemyStateMachine" coverage="100" coveredlines="12" coverablelines="12" totallines="31" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.AI.NavigationAgent" coverage="64.1" coveredlines="25" coverablelines="39" totallines="90" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="7" methodcoverage="85.7" />
+      <Class name="ZENGGame.AI.PatrolRoute" coverage="78.9" coveredlines="30" coverablelines="38" totallines="79" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="5" methodcoverage="80" />
+      <Class name="ZENGGame.AI.PerceptionSensor" coverage="73.9" coveredlines="17" coverablelines="23" totallines="42" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="7" methodcoverage="85.7" />
+      <Class name="ZENGGame.AI.States.AttackState" coverage="55.5" coveredlines="15" coverablelines="27" totallines="84" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.AI.States.ChaseState" coverage="66.6" coveredlines="18" coverablelines="27" totallines="76" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.AI.States.DeadState" coverage="83.3" coveredlines="10" coverablelines="12" totallines="37" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="4" methodcoverage="75" />
+      <Class name="ZENGGame.AI.States.IdleState" coverage="86.3" coveredlines="19" coverablelines="22" totallines="66" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.AI.States.InvestigateState" coverage="85.7" coveredlines="18" coverablelines="21" totallines="65" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.AI.States.PatrolState" coverage="38.4" coveredlines="15" coverablelines="39" totallines="82" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="4" methodcoverage="75" />
+      <Class name="ZENGGame.AI.States.RetreatState" coverage="100" coveredlines="19" coverablelines="19" totallines="67" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.AI.States.StunnedState" coverage="100" coveredlines="20" coverablelines="20" totallines="55" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="5" totalmethods="5" methodcoverage="100" />
+      <Class name="ZENGGame.Character.Components.DetectionComponent" coverage="86.2" coveredlines="25" coverablelines="29" totallines="80" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="4" methodcoverage="75" />
+      <Class name="ZENGGame.Character.Components.HealthComponent" coverage="91.4" coveredlines="32" coverablelines="35" totallines="63" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="10" totalmethods="11" methodcoverage="90.9" />
+      <Class name="ZENGGame.Character.Components.MovementComponent" coverage="23" coveredlines="6" coverablelines="26" totallines="47" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="4" methodcoverage="50" />
+      <Class name="ZENGGame.Character.Components.StaminaComponent" coverage="72.7" coveredlines="24" coverablelines="33" totallines="113" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="10" methodcoverage="80" />
+      <Class name="ZENGGame.Character.Components.StatusEffect" coverage="60" coveredlines="6" coverablelines="10" totallines="24" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="8" methodcoverage="75" />
+      <Class name="ZENGGame.Character.Components.StatusEffectComponent" coverage="91.4" coveredlines="32" coverablelines="35" totallines="63" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="5" totalmethods="6" methodcoverage="83.3" />
+      <Class name="ZENGGame.Character.Creature" coverage="73" coveredlines="19" coverablelines="26" totallines="80" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="10" totalmethods="15" methodcoverage="66.6" />
+      <Class name="ZENGGame.Character.CreatureStats" coverage="0" coveredlines="0" coverablelines="5" totallines="14" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="1" methodcoverage="0" />
+      <Class name="ZENGGame.Combat.BlockComponent" coverage="69.5" coveredlines="16" coverablelines="23" totallines="39" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="6" methodcoverage="66.6" />
+      <Class name="ZENGGame.Combat.CombatComponent" coverage="64.5" coveredlines="93" coverablelines="144" totallines="342" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="22" totalmethods="25" methodcoverage="88" />
+      <Class name="ZENGGame.Combat.CombatFeedback" coverage="0" coveredlines="0" coverablelines="53" totallines="85" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="9" methodcoverage="0" />
+      <Class name="ZENGGame.Combat.DamageInfo" coverage="100" coveredlines="9" coverablelines="9" totallines="23" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
+      <Class name="ZENGGame.Combat.DamageResolver" coverage="100" coveredlines="7" coverablelines="7" totallines="17" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="ZENGGame.Combat.Projectile" coverage="0" coveredlines="0" coverablelines="25" totallines="82" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="5" methodcoverage="0" />
+      <Class name="ZENGGame.Combat.Strategies.AreaAttackStrategy" coverage="34.7" coveredlines="8" coverablelines="23" totallines="61" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
+      <Class name="ZENGGame.Combat.Strategies.HeavyAttackStrategy" coverage="81.8" coveredlines="9" coverablelines="11" totallines="40" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="ZENGGame.Combat.Strategies.MeleeAttackStrategy" coverage="80" coveredlines="8" coverablelines="10" totallines="42" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="ZENGGame.Combat.Strategies.RangedAttackStrategy" coverage="45" coveredlines="9" coverablelines="20" totallines="80" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
+      <Class name="ZENGGame.Core.GameBootstrapper" coverage="0" coveredlines="0" coverablelines="6" totallines="19" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="2" methodcoverage="0" />
+      <Class name="ZENGGame.Equipment.EquipmentComponent" coverage="94.2" coveredlines="66" coverablelines="70" totallines="108" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="16" totalmethods="16" methodcoverage="100" />
+      <Class name="ZENGGame.Equipment.EquipmentInput" coverage="0" coveredlines="0" coverablelines="8" totallines="20" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="3" methodcoverage="0" />
+      <Class name="ZENGGame.Gameplay.GameFlowController" coverage="45.8" coveredlines="44" coverablelines="96" totallines="197" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="14" methodcoverage="50" />
+      <Class name="ZENGGame.Gameplay.MissionObjectiveHUD" coverage="0" coveredlines="0" coverablelines="13" totallines="27" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="4" methodcoverage="0" />
+      <Class name="ZENGGame.Gameplay.MissionVictoryBridge" coverage="0" coveredlines="0" coverablelines="25" totallines="43" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="8" methodcoverage="0" />
+      <Class name="ZENGGame.GameSetup.DifficultyDefinition" coverage="100" coveredlines="12" coverablelines="12" totallines="21" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="ZENGGame.GameSetup.GameSessionConfig" coverage="100" coveredlines="6" coverablelines="6" totallines="14" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="ZENGGame.GameSetup.GameSessionInitializer" coverage="0" coveredlines="0" coverablelines="43" totallines="96" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="6" methodcoverage="0" />
+      <Class name="ZENGGame.GameSetup.GameSessionValidator" coverage="17.2" coveredlines="15" coverablelines="87" totallines="134" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="4" methodcoverage="50" />
+      <Class name="ZENGGame.GameSetup.MissionDefinition" coverage="0" coveredlines="0" coverablelines="2" totallines="12" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="1" methodcoverage="0" />
+      <Class name="ZENGGame.Integration.LeaderboardApiClient" coverage="0" coveredlines="0" coverablelines="18" totallines="43" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="3" methodcoverage="0" />
+      <Class name="ZENGGame.Interaction.InteractionController" coverage="36.7" coveredlines="18" coverablelines="49" totallines="101" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="5" totalmethods="6" methodcoverage="83.3" />
+      <Class name="ZENGGame.Interaction.PickupItem" coverage="39.1" coveredlines="9" coverablelines="23" totallines="68" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
+      <Class name="ZENGGame.Inventory.InventoryComponent" coverage="96.3" coveredlines="80" coverablelines="83" totallines="168" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
+      <Class name="ZENGGame.Inventory.InventorySlot" coverage="100" coveredlines="5" coverablelines="5" totallines="17" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="ZENGGame.Inventory.ItemDefinition" coverage="100" coveredlines="4" coverablelines="4" totallines="20" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="ZENGGame.Player.AttackAnimationEventRelay" coverage="64.7" coveredlines="11" coverablelines="17" totallines="42" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
+      <Class name="ZENGGame.Player.PlayerController" coverage="0" coveredlines="0" coverablelines="94" totallines="221" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="7" methodcoverage="0" />
+      <Class name="ZENGGame.Player.ThirdPersonCameraFollow" coverage="50" coveredlines="13" coverablelines="26" totallines="76" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
+      <Class name="ZENGGame.Save.SaveSystem" coverage="38" coveredlines="8" coverablelines="21" totallines="45" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="5" methodcoverage="80" />
+      <Class name="ZENGGame.Tasks.AltarInteractable" coverage="100" coveredlines="9" coverablelines="9" totallines="19" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
+      <Class name="ZENGGame.Tasks.EnemyKillReporter" coverage="0" coveredlines="0" coverablelines="13" totallines="28" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="4" methodcoverage="0" />
+      <Class name="ZENGGame.Tasks.MissionRunController" coverage="94.6" coveredlines="53" coverablelines="56" totallines="84" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="9" methodcoverage="88.8" />
+      <Class name="ZENGGame.Tasks.TaskDefinition" coverage="100" coveredlines="3" coverablelines="3" totallines="13" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="ZENGGame.Tasks.TaskManager" coverage="100" coveredlines="14" coverablelines="14" totallines="30" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.Tasks.TaskProgress" coverage="100" coveredlines="5" coverablelines="5" totallines="17" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
+      <Class name="ZENGGame.UI.EnemyHealthBar" coverage="63.6" coveredlines="7" coverablelines="11" totallines="29" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
+      <Class name="ZENGGame.UI.HealthBarUI" coverage="50" coveredlines="12" coverablelines="24" totallines="43" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="5" methodcoverage="80" />
+      <Class name="ZENGGame.UI.InventoryEquipmentUI" coverage="0" coveredlines="0" coverablelines="65" totallines="105" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="15" methodcoverage="0" />
+      <Class name="ZENGGame.UI.MainMenuController" coverage="0" coveredlines="0" coverablelines="99" totallines="190" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="20" methodcoverage="0" />
+      <Class name="ZENGGame.UI.PauseMenuController" coverage="0" coveredlines="0" coverablelines="56" totallines="108" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="9" methodcoverage="0" />
+      <Class name="ZENGGame.UI.PlayerCombatHUD" coverage="54.5" coveredlines="6" coverablelines="11" totallines="34" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
+      <Class name="ZENGGame.Visuals.CharacterAnimationController" coverage="0" coveredlines="0" coverablelines="168" totallines="352" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="17" methodcoverage="0" />
+      <Class name="ZENGGame.Visuals.WeaponVisualController" coverage="0" coveredlines="0" coverablelines="70" totallines="145" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="9" methodcoverage="0" />
+      <Class name="ZENGGame.World.EnemyFactory" coverage="58.3" coveredlines="14" coverablelines="24" totallines="61" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.World.Generation.BSPGenerationStrategy" coverage="97.8" coveredlines="91" coverablelines="93" totallines="130" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
+      <Class name="ZENGGame.World.Generation.BSPNode" coverage="100" coveredlines="10" coverablelines="10" totallines="20" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="10" totalmethods="10" methodcoverage="100" />
+      <Class name="ZENGGame.World.Generation.MapConnectivityValidator" coverage="100" coveredlines="28" coverablelines="28" totallines="39" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="ZENGGame.World.Generation.MapData" coverage="100" coveredlines="19" coverablelines="19" totallines="32" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="11" totalmethods="11" methodcoverage="100" />
+      <Class name="ZENGGame.World.Generation.MapGenerationSettings" coverage="100" coveredlines="14" coverablelines="14" totallines="27" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
+      <Class name="ZENGGame.World.Generation.RoomData" coverage="100" coveredlines="8" coverablelines="8" totallines="19" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.World.Generation.RoomGraph" coverage="100" coveredlines="7" coverablelines="7" totallines="22" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ZENGGame.World.GridMapGenerator" coverage="24.3" coveredlines="30" coverablelines="123" totallines="299" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="11" methodcoverage="54.5" />
+      <Class name="ZENGGame.World.MapObjectFactory" coverage="100" coveredlines="12" coverablelines="12" totallines="30" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="ZENGGame.World.MapPickupSpawner" coverage="10.1" coveredlines="18" coverablelines="178" totallines="271" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="17" methodcoverage="17.6" />
+      <Class name="ZENGGame.World.MapSpawnCoordinator" coverage="0" coveredlines="0" coverablelines="53" totallines="138" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="5" methodcoverage="0" />
+      <Class name="ZENGGame.World.SpawnManager" coverage="23.3" coveredlines="56" coverablelines="240" totallines="374" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="17" methodcoverage="41.1" />
+    </Assembly>
+    <Assembly name="Tests" classes="25" coverage="99.8" coveredlines="1955" coverablelines="1958" totallines="3032" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="363" totalmethods="365" methodcoverage="99.4">
+      <Class name="BlockAndAttackStrategyCoverageTests" coverage="100" coveredlines="89" coverablelines="89" totallines="139" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="18" totalmethods="18" methodcoverage="100" />
+      <Class name="CombatComponentCoverageTests" coverage="100" coveredlines="100" coverablelines="100" totallines="189" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="23" totalmethods="23" methodcoverage="100" />
+      <Class name="CoreUnitTests" coverage="100" coveredlines="102" coverablelines="102" totallines="188" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="16" totalmethods="16" methodcoverage="100" />
+      <Class name="DamageResolverCoverageTests" coverage="100" coveredlines="29" coverablelines="29" totallines="63" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="EnemyAIControllerCoverageTests" coverage="100" coveredlines="65" coverablelines="65" totallines="125" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="13" methodcoverage="100" />
+      <Class name="EnemyConcreteStateBehaviorTests" coverage="99.2" coveredlines="132" coverablelines="133" totallines="190" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="22" totalmethods="23" methodcoverage="95.6" />
+      <Class name="EnemyFactoryAndSaveCoverageTests" coverage="100" coveredlines="38" coverablelines="38" totallines="70" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
+      <Class name="EnemyStateMachineTests" coverage="100" coveredlines="47" coverablelines="47" totallines="67" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="11" totalmethods="11" methodcoverage="100" />
+      <Class name="EquipmentComponentTests" coverage="100" coveredlines="119" coverablelines="119" totallines="169" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="20" totalmethods="20" methodcoverage="100" />
+      <Class name="GameConfigAndDataTests" coverage="100" coveredlines="45" coverablelines="45" totallines="64" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="5" totalmethods="5" methodcoverage="100" />
+      <Class name="GameFlowAndMovementCoverageTests" coverage="100" coveredlines="88" coverablelines="88" totallines="128" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="13" methodcoverage="100" />
+      <Class name="GameSessionValidatorGoalCoverageTests" coverage="100" coveredlines="51" coverablelines="51" totallines="86" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="9" totalmethods="9" methodcoverage="100" />
+      <Class name="HealthComponentTests" coverage="100" coveredlines="72" coverablelines="72" totallines="107" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="15" totalmethods="15" methodcoverage="100" />
+      <Class name="InventoryComponentTests" coverage="100" coveredlines="98" coverablelines="98" totallines="131" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="19" totalmethods="19" methodcoverage="100" />
+      <Class name="MapDataAndValidationTests" coverage="100" coveredlines="84" coverablelines="84" totallines="112" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="16" totalmethods="16" methodcoverage="100" />
+      <Class name="MapSceneCoverageTests" coverage="100" coveredlines="77" coverablelines="77" totallines="128" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="12" totalmethods="12" methodcoverage="100" />
+      <Class name="MapSettingsAndGenerationTests" coverage="100" coveredlines="94" coverablelines="94" totallines="126" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="17" totalmethods="17" methodcoverage="100" />
+      <Class name="MissionRunCoverageTests" coverage="100" coveredlines="122" coverablelines="122" totallines="181" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="18" totalmethods="18" methodcoverage="100" />
+      <Class name="PatrolAndNavigationCoverageTests" coverage="100" coveredlines="59" coverablelines="59" totallines="90" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="10" totalmethods="10" methodcoverage="100" />
+      <Class name="PerceptionAndDetectionCoverageTests" coverage="98.5" coveredlines="68" coverablelines="69" totallines="119" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="12" totalmethods="13" methodcoverage="92.3" />
+      <Class name="StaminaComponentTests" coverage="100" coveredlines="51" coverablelines="51" totallines="76" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="13" methodcoverage="100" />
+      <Class name="StatusEffectComponentTests" coverage="98.3" coveredlines="61" coverablelines="62" totallines="91" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="14" totalmethods="14" methodcoverage="100" />
+      <Class name="TaskManagerTests" coverage="100" coveredlines="65" coverablelines="65" totallines="89" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="14" totalmethods="14" methodcoverage="100" />
+      <Class name="UIAndInteractionCoverageTests" coverage="100" coveredlines="103" coverablelines="103" totallines="160" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="22" totalmethods="22" methodcoverage="100" />
+      <Class name="WorldSpawnSafetyCoverageTests" coverage="100" coveredlines="96" coverablelines="96" totallines="144" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="17" totalmethods="17" methodcoverage="100" />
+    </Assembly>
+  </Coverage>
+</CoverageReport>

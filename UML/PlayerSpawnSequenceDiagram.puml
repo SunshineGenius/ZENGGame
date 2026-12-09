@@ -1,33 +1,71 @@
+
 @startuml
 
-skinparam monochrome true
+hide footbox
+skinparam backgroundColor white
 skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam sequenceMessageAlign center
-skinparam responseMessageBelowArrow true
+skinparam defaultFontSize 15
+skinparam sequenceParticipantFontSize 15
+skinparam sequenceMessageFontSize 14
+skinparam sequenceArrowThickness 1
+skinparam sequenceLifeLineBorderColor #777777
+skinparam sequenceLifeLineBackgroundColor #E8F2FF
+skinparam sequenceGroupBorderColor #555555
+skinparam sequenceGroupBackgroundColor #F7F7F7
+skinparam sequenceGroupFontStyle bold
 
-participant GridMapGenerator
-participant MapSpawnCoordinator
-participant NavMeshSurface
-participant Player
-participant SpawnManager
+participant "GridMapGenerator" as MG
+participant "MapSpawnCoordinator" as MC
+participant "NavMeshSurface" as NAV
+participant "Player" as P
+participant "SpawnManager" as SM
 
-GridMapGenerator -> MapSpawnCoordinator : MapGenerated(map)
+MG -> MC: MapGenerated(map)
+activate MC
 
-MapSpawnCoordinator -> NavMeshSurface : BuildNavMesh()
-NavMeshSurface --> MapSpawnCoordinator : Navigation data
+MC -> NAV: BuildNavMesh()
+activate NAV
+NAV --> MC: Navigation data
+deactivate NAV
 
-MapSpawnCoordinator -> MapSpawnCoordinator : Check NavMesh availability
-MapSpawnCoordinator -> MapSpawnCoordinator : Sample player spawn position
+MC -> MC: Check NavMesh availability
+activate MC
+deactivate MC
+
+MC -> MC: Sample player spawn position
+activate MC
+deactivate MC
 
 alt Valid position
-    MapSpawnCoordinator -> Player : Disable CharacterController
-    MapSpawnCoordinator -> Player : Set player position
-    MapSpawnCoordinator -> Player : Enable CharacterController
-    MapSpawnCoordinator -> SpawnManager : SpawnFromMap(map)
+
+    MC -> P: Disable CharacterController
+    activate P
+    P --> MC: Disabled
+    deactivate P
+
+    MC -> P: Set player position
+    activate P
+    P --> MC: Position updated
+    deactivate P
+
+    MC -> P: Enable CharacterController
+    activate P
+    P --> MC: Enabled
+    deactivate P
+
+    MC -> SM: SpawnFromMap(map)
+    activate SM
+    SM --> MC: Enemies initialized
+    deactivate SM
+
 else Invalid position
-    MapSpawnCoordinator -> MapSpawnCoordinator : Log error and stop
+
+    MC -> MC: Log error and stop
+    activate MC
+    deactivate MC
+
 end
+
+deactivate MC
 
 @enduml
